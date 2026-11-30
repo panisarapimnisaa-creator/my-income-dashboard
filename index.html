@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Income Dashboard ♡</title>
+<style>
+:root {
+  --bg:#fff7fb;
+  --accent:#e879a8;
+  --card:#ffffff;
+  --text:#594452;
+  --soft:#fce5ef;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,"Noto Sans Thai",sans-serif;
+  transition:.2s;
+}
+header{
+  padding:25px 6%;background:var(--card);
+  border-bottom:1px solid #f4dce8;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+}
+.logo{font-size:22px;font-weight:800;color:var(--accent)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{
+  border:0;border-radius:12px;padding:11px 16px;
+  cursor:pointer;font-weight:600;font-size:14px;
+}
+.primary{background:var(--accent);color:white}
+.secondary{background:var(--soft);color:var(--text)}
+main{max-width:1100px;margin:28px auto;padding:0 18px}
+h1{font-size:27px;margin-bottom:5px}
+.muted{color:#a58c9a;font-size:13px}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:15px;margin:22px 0;
+}
+.card{
+  background:var(--card);padding:20px;border-radius:19px;
+  box-shadow:0 4px 18px #e8cbd733;
+}
+.card small{color:#a58c9a}
+.amount{font-size:26px;font-weight:800;margin-top:9px}
+.pink{color:var(--accent)}
+.section{margin-top:25px}
+.section h2{font-size:19px}
+input,select,textarea{
+  width:100%;padding:12px;border:1px solid #eedce6;
+  background:var(--card);border-radius:11px;
+  color:var(--text);font:inherit;
+}
+label{font-size:13px;font-weight:600;display:block;margin:12px 0 6px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.category{
+  display:flex;justify-content:space-between;gap:8px;
+  align-items:center;padding:13px 0;
+  border-bottom:1px solid #f5e8ef;
+}
+.row{display:flex;gap:8px;align-items:center}
+.row button{padding:8px 10px}
+.record{display:flex;justify-content:space-between;gap:12px;
+align-items:center;padding:14px 0;border-bottom:1px solid #f5e8ef}
+.record strong{display:block}
+.record small{color:#a58c9a}
+.positive{color:#46a47b;font-weight:700}
+.barline{display:flex;align-items:center;gap:10px;margin:13px 0}
+.barline span:first-child{width:90px;font-size:12px}
+.bar{height:12px;background:var(--soft);border-radius:20px;flex:1;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:20px}
+.barline b{font-size:12px;min-width:75px;text-align:right}
+.hidden{display:none!important}
+.theme-colors{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:38px;height:38px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ddd}
+footer{text-align:center;color:#b49aaa;padding:35px}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+}
+@media(max-width:500px){
+ header{padding:18px}
+ .formgrid{grid-template-columns:1fr}
+ .record{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎀 My Income Dashboard</div>
+  <nav>
+    <button class="secondary" onclick="showPage('home')">หน้าหลัก</button>
+    <button class="secondary" onclick="showPage('history')">รายการ</button>
+    <button class="secondary" onclick="showPage('theme')">ตกแต่งธีม</button>
+  </nav>
+</header>
+
+<main>
+<section id="home">
+  <h1>My Income ♡</h1>
+  <p class="muted">บันทึกและติดตามรายได้ของคุณในทุกวัน</p>
+  <label>เลือกวันที่ดู</label>
+  <input type="date" id="selectedDate">
+  <div class="grid">
+    <div class="card"><small>รายได้วันนี้</small><div class="amount pink" id="todayTotal">฿0.00</div></div>
+    <div class="card"><small>รายได้เดือนนี้</small><div class="amount" id="monthTotal">฿0.00</div></div>
+    <div class="card"><small>จำนวนรายการวันนี้</small><div class="amount" id="todayCount">0</div></div>
+    <div class="card"><small>รายได้รวมทั้งหมด</small><div class="amount" id="allTotal">฿0.00</div></div>
+  </div>
+
+  <div class="layout">
+    <div class="card">
+      <h2>＋ เพิ่มรายได้</h2>
+      <form id="incomeForm">
+        <label>วันที่</label>
+        <input type="date" id="incomeDate" required>
+        <label>ช่องทางรายได้</label>
+        <select id="category" required>
+          <option value="TikTok">🎵 TikTok</option>
+          <option value="Lazada">🛍️ Lazada</option>
+          <option value="Shopee">🧡 Shopee</option>
+          <option value="Pay Next">💳 Pay Next</option>
+          <option value="Credit Card + Shopee Card">💳 บัตรเครดิต + บัตร Shopee</option>
+          <option value="Shopee Scan">📱 สแกน Shopee</option>
+        </select>
+        <label>รายได้จริง (บาท)</label>
+        <input type="number" id="amount" min="0.01" step="0.01" placeholder="เช่น 500" required>
+        <label>รายละเอียด (ไม่บังคับ)</label>
+        <input type="text" id="note" placeholder="รายละเอียดเพิ่มเติม">
+        <br><br>
+        <button class="primary" style="width:100%">บันทึกรายได้ ♡</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>รายได้แยกตามช่องทาง</h2>
+      <div id="categorySummary"></div>
+    </div>
+  </div>
+
+  <div class="section card">
+    <h2>รายการล่าสุด</h2>
+    <div id="recentList"></div>
+  </div>
+  <div class="section card">
+    <h2>สรุปรายได้รายวันในเดือนนี้</h2>
+    <div id="dailyChart"></div>
+  </div>
+</section>
+
+<section id="history" class="hidden">
+  <h1>รายการรายได้ ♡</h1>
+  <p class="muted">ค้นหาและจัดการรายการย้อนหลัง</p>
+  <input type="month" id="filterMonth">
+  <div class="section card"><div id="historyList"></div></div>
+</section>
+
+<section id="theme" class="hidden">
+  <h1>Customize Theme 🎨</h1>
+  <p class="muted">ตกแต่งพื้นที่ส่วนตัวของคุณ</p>
+  <div class="card section">
+    <h2>เลือกธีมสี</h2>
+    <div class="theme-colors">
+      <button class="swatch" style="background:#e879a8" onclick="setTheme('#e879a8','#fff7fb','#fce5ef')"></button>
+      <button class="swatch" style="background:#a991d6" onclick="setTheme('#a991d6','#faf7ff','#eee7fb')"></button>
+      <button class="swatch" style="background:#79bcd3" onclick="setTheme('#79bcd3','#f4fbff','#e0f2fa')"></button>
+      <button class="swatch" style="background:#79b99a" onclick="setTheme('#79b99a','#f5fcf7','#e2f3e8')"></button>
+      <button class="swatch" style="background:#c6a47b" onclick="setTheme('#c6a47b','#fffaf2','#f5ead9')"></button>
+    </div>
+    <label>สีหลักแบบกำหนดเอง</label>
+    <input type="color" id="customColor" value="#e879a8">
+    <button class="secondary" onclick="setTheme(document.getElementById('customColor').value)">ใช้สีนี้</button>
+    <label>อัปโหลดภาพพื้นหลัง</label>
+    <input type="file" id="backgroundUpload" accept="image/*">
+    <br><br>
+    <button class="secondary" onclick="resetTheme()">คืนค่าธีมเริ่มต้น</button>
+  </div>
+</section>
+</main>
+<footer>Made with love ♡ My Income Dashboard</footer>
+
+<script>
+const categories=[
+'TikTok','Lazada','Shopee','Pay Next',
+'Credit Card + Shopee Card','Shopee Scan'
+];
+const icons={
+'TikTok':'🎵','Lazada':'🛍️','Shopee':'🧡',
+'Pay Next':'💳','Credit Card + Shopee Card':'💳',
+'Shopee Scan':'📱'
+};
+const money=n=>'฿'+Number(n).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>new Date().toLocaleDateString('en-CA');
+let records=[];
+try{records=JSON.parse(localStorage.getItem('income_records_local')||'[]')}catch(e){records=[]}
+
+function save(){localStorage.setItem('income_records_local',JSON.stringify(records));render()}
+function showPage(page){
+ ['home','history','theme'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==page));
+ if(page==='history')renderHistory();
+}
+document.getElementById('selectedDate').value=today();
+document.getElementById('incomeDate').value=today();
+document.getElementById('filterMonth').value=today().slice(0,7);
+
+document.getElementById('incomeForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const amount=Number(document.getElementById('amount').value);
+ if(!Number.isFinite(amount)||amount<=0)return alert('กรุณากรอกจำนวนเงินให้ถูกต้อง');
+ records.unshift({
+ id:Date.now()+Math.random(),
+ date:document.getElementById('incomeDate').value,
+ category:document.getElementById('category').value,
+ amount,
+ note:document.getElementById('note').value.trim()
+ });
+ e.target.reset();
+ document.getElementById('incomeDate').value=today();
+ save();
+ alert('บันทึกรายได้เรียบร้อยแล้ว ♡');
+});
+document.getElementById('selectedDate').addEventListener('change',render);
+document.getElementById('filterMonth').addEventListener('change',renderHistory);
+
+function render(){
+ const date=document.getElementById('selectedDate').value||today();
+ const month=date.slice(0,7);
+ const dayRows=records.filter(r=>r.date===date);
+ const monthRows=records.filter(r=>r.date.startsWith(month));
+ const sum=rows=>rows.reduce((s,r)=>s+Number(r.amount),0);
+ document.getElementById('todayTotal').textContent=money(sum(dayRows));
+ document.getElementById('monthTotal').textContent=money(sum(monthRows));
+ document.getElementById('allTotal').textContent=money(sum(records));
+ document.getElementById('todayCount').textContent=dayRows.length;
+
+ document.getElementById('categorySummary').innerHTML=categories.map(c=>{
+  const value=sum(monthRows.filter(r=>r.category===c));
+  return `<div class="category"><span>${icons[c]} ${c}</span><b>${money(value)}</b></div>`;
+ }).join('');
+
+ document.getElementById('recentList').innerHTML=records.slice(0,5).map(rowHTML).join('')||'<p class="muted">ยังไม่มีรายการรายได้</p>';
+ renderChart(monthRows,month);
+}
+function rowHTML(r){
+ return `<div class="record">
+ <div><strong>${icons[r.category]||'💗'} ${escapeHTML(r.category)}</strong>
+ <small>${r.date} ${r.note?'· '+escapeHTML(r.note):''}</small></div>
+ <div class="row"><span class="positive">${money(r.amount)}</span>
+ <button class="secondary" onclick="editRecord('${r.id}')">แก้ไข</button>
+ <button class="secondary" onclick="deleteRecord('${r.id}')">ลบ</button></div>
+ </div>`;
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function editRecord(id){
+ const r=records.find(x=>String(x.id)===String(id));if(!r)return;
+ const amount=prompt('แก้ไขจำนวนรายได้',r.amount);if(amount===null)return;
+ if(!Number.isFinite(Number(amount))||Number(amount)<=0)return alert('จำนวนเงินไม่ถูกต้อง');
+ const date=prompt('แก้ไขวันที่ (YYYY-MM-DD)',r.date);if(date===null)return;
+ const note=prompt('แก้ไขรายละเอียด',r.note||'');if(note===null)return;
+ r.amount=Number(amount);r.date=date;r.note=note;save();renderHistory();
+}
+function deleteRecord(id){
+ if(!confirm('ต้องการลบรายการนี้หรือไม่?'))return;
+ records=records.filter(r=>String(r.id)!==String(id));save();renderHistory();
+}
+function renderHistory(){
+ const month=document.getElementById('filterMonth').value;
+ const rows=records.filter(r=>!month||r.date.startsWith(month));
+ document.getElementById('historyList').innerHTML=
+ rows.map(rowHTML).join('')||'<p class="muted">ไม่พบรายการ</p>';
+}
+function renderChart(rows,month){
+ const [year,mon]=month.split('-').map(Number);
+ const days=new Date(year,mon,0).getDate();
+ const totals=Array.from({length:days},(_,i)=>rows.filter(r=>Number(r.date.slice(8,10))===i+1).reduce((s,r)=>s+Number(r.amount),0));
+ const max=Math.max(...totals,1);
+ document.getElementById('dailyChart').innerHTML=totals.map((v,i)=>
+ `<div class="barline"><span>${i+1} ธ.ค.</span><div class="bar"><i style="width:${v/max*100}%"></i></div><b>${money(v)}</b></div>`
+ ).join('');
+}
+function setTheme(accent,bg,soft){
+ document.documentElement.style.setProperty('--accent',accent);
+ document.documentElement.style.setProperty('--bg',bg||'#fff7fb');
+ document.documentElement.style.setProperty('--soft',soft||'#fce5ef');
+ const t={accent,bg:bg||'#fff7fb',soft:soft||'#fce5ef'};
+ localStorage.setItem('income_theme',JSON.stringify(t));
+}
+function resetTheme(){
+ localStorage.removeItem('income_theme');
+ localStorage.removeItem('income_background');
+ document.body.style.backgroundImage='';
+ setTheme('#e879a8','#fff7fb','#fce5ef');
+}
+try{
+ const t=JSON.parse(localStorage.getItem('income_theme')||'null');
+ if(t)setTheme(t.accent,t.bg,t.soft);
+ const bg=localStorage.getItem('income_background');
+ if(bg)document.body.style.backgroundImage=`url("${bg}")`;
+}catch(e){}
+document.getElementById('backgroundUpload').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(file.size>1500000)return alert('กรุณาเลือกภาพขนาดไม่เกิน 1.5 MB');
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   localStorage.setItem('income_background',reader.result);
+   document.body.style.backgroundImage=`url("${reader.result}")`;
+   document.body.style.backgroundSize='cover';
+   document.body.style.backgroundAttachment='fixed';
+  }catch(e){alert('พื้นที่จัดเก็บไม่เพียงพอ กรุณาใช้ภาพขนาดเล็กลง')}
+ };
+ reader.readAsDataURL(file);
+});
+render();
+</script>
+</body>
+</html>
